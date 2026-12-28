@@ -1,0 +1,23 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: luis815-umbrel-mcphub_server_1
+      APP_PORT: 3000
+      # MCP clients can't use the Umbrel login; MCPHub requires its own bearer key on these paths.
+      PROXY_AUTH_WHITELIST: "/mcp,/mcp/*,/sse,/sse/*,/messages"
+
+  server:
+    image: samanhappy/mcphub:1.4.3@sha256:fceeb036bce3afc507aa4b23f00eb3d8b454d059be66251b4d8fce48d7b46221
+    user: "1000:1000"
+    init: true
+    restart: on-failure
+    environment:
+      HOME: /home/mcphub
+      # Lets `npm install -g` work without root and persist across updates.
+      NPM_CONFIG_PREFIX: /home/mcphub/.npm-global
+      PATH: /home/mcphub/.npm-global/bin:/home/mcphub/.local/bin:/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      ADMIN_PASSWORD: ${APP_PASSWORD}
+      JWT_SECRET: ${APP_SEED}
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/app/data
+      - ${APP_DATA_DIR}/data/home:/home/mcphub

@@ -1,0 +1,59 @@
+manifestVersion: 2.0
+id: luis815-umbrel-mcphub
+storage:
+  dataRoot: data
+category: ai
+name: MCPHub
+icon: https://raw.githubusercontent.com/luis815/luis815-umbrel/master/luis815-umbrel-mcphub/icon.svg
+version: "1.4.3"
+tagline: One gateway for all your MCP servers
+description: >-
+  MCPHub is a self-hosted gateway for Model Context Protocol (MCP) servers. Add your servers once, then connect AI clients to them through a single address.
+
+
+  **Features:**
+
+  - Run npx and uvx servers, or connect to remote ones
+
+  - Organize servers into groups with their own endpoints
+
+  - Control access with bearer keys
+
+  - Monitor server status, logs and tool calls
+
+
+  **Getting Started:**
+
+  1. Log in with the username and password shown by Umbrel
+
+  2. Add your MCP servers
+
+  3. Create a bearer key in the Keys section
+
+  4. Point your AI client at port 8722 on your Umbrel with the path /mcp, using that key
+
+
+  The MCP endpoints skip the Umbrel login so that AI clients can reach them. Keep bearer authentication enabled, otherwise anyone who can reach the port can use your tools.
+
+
+  MCPHub runs as a non-root user. MCP servers that need Docker or system packages are not supported.
+releaseNotes: ""
+developer: samanhappy
+website: https://mcphub.app
+dependencies: []
+repo: https://github.com/samanhappy/mcphub
+support: https://github.com/samanhappy/mcphub/issues
+port: 8722
+gallery:
+  - https://raw.githubusercontent.com/luis815/luis815-umbrel/master/luis815-umbrel-mcphub/1.jpg
+  - https://raw.githubusercontent.com/luis815/luis815-umbrel/master/luis815-umbrel-mcphub/2.jpg
+  - https://raw.githubusercontent.com/luis815/luis815-umbrel/master/luis815-umbrel-mcphub/3.jpg
+path: ""
+defaultUsername: admin
+defaultPassword: ""
+deterministicPassword: true
+backupIgnore:
+  - data/home/.cache/*
+  - data/home/.npm/*
+submitter: luis815
+submission: https://github.com/luis815/luis815-umbrel
