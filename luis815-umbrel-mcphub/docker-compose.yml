@@ -13,9 +13,6 @@ services:
     restart: on-failure
     environment:
       HOME: /home/mcphub
-      # Lets `npm install -g` work without root and persist across updates.
-      NPM_CONFIG_PREFIX: /home/mcphub/.npm-global
-      PATH: /home/mcphub/.npm-global/bin:/home/mcphub/.local/bin:/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
       ADMIN_PASSWORD: ${APP_PASSWORD}
       JWT_SECRET: ${APP_SEED}
     volumes:
